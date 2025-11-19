@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Summit: Key Learnings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 60px 80px;
+            background: white;
+            position: absolute;
+            top: 0;
+            left: 0;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            color: #2d3748;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            color: #4a5568;
+            margin-bottom: 30px;
+            border-left: 6px solid #667eea;
+            padding-left: 20px;
+        }
+
+        .slide h3 {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .slide p {
+            font-size: 1.3em;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .slide ul {
+            font-size: 1.3em;
+            color: #4a5568;
+            line-height: 2;
+            margin-left: 40px;
+            list-style: none;
+        }
+
+        .slide ul li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .slide ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd93d 0%, #ffd93d 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 85%;
+            padding: 0 5px;
+            font-weight: 600;
+        }
+
+        .quote {
+            font-size: 2em;
+            font-style: italic;
+            color: #667eea;
+            text-align: center;
+            padding: 40px;
+            border-left: 5px solid #667eea;
+            margin: 40px 0;
+            background: #f7fafc;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .card h3 {
+            color: white;
+            margin-top: 0;
+            font-size: 1.6em;
+        }
+
+        .card p {
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .title-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .title-slide h1 {
+            color: white;
+            font-size: 4.5em;
+            margin-bottom: 20px;
+        }
+
+        .title-slide p {
+            color: white;
+            font-size: 1.8em;
+            opacity: 0.9;
+        }
+
+        .framework {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .framework h4 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .small-text {
+            font-size: 1.1em;
+        }
+
+        .atoms-bits {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .atoms-bits div {
+            flex: 1;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .atoms {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .bits {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .atoms h3, .bits h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .atoms p, .bits p {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <h1>AI Summit</h1>
+            <p>Key Learnings from Dean Graziosi & Tony Robbins</p>
+            <p style="margin-top: 40px; font-size: 1.3em;">A Framework for AI-Powered Growth</p>
+        </div>
+
+        <!-- Slide 2: The Big Picture -->
+        <div class="slide">
+            <h2>The Big Picture</h2>
+            <div class="framework">
+                <h4>The Core Framework</h4>
+                <ul>
+                    <li><strong>Automate</strong> what can be automated</li>
+                    <li><strong>Delegate</strong> what can't be automated but is low-impact</li>
+                    <li><strong>Eliminate</strong> what doesn't add value</li>
+                </ul>
+            </div>
+            <div class="quote" style="font-size: 1.6em; margin-top: 40px;">
+                "Hesitation is the fastest path to falling behind."
+            </div>
+            <p style="text-align: center; margin-top: 30px;"><strong>Overwhelm isn't about capacity—it's about clarity.</strong></p>
+        </div>
+
+        <!-- Slide 3: 4 Levers -->
+        <div class="slide">
+            <h2>4 Levers of Accelerated Success</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>1. Activate</h3>
+                    <p>Train AI to know you deeply. Context is king.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Accelerate</h3>
+                    <p>Make smarter decisions, faster.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Amplify</h3>
+                    <p>Multiply your output exponentially.</p>
+                </div>
+                <div class="card">
+                    <h3>4. Augment</h3>
+                    <p>Expand without adding overwhelm.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: AI Evolution -->
+        <div class="slide">
+            <h2>The Evolution of AI</h2>
+            <h3>Three Phases (Zack Kass)</h3>
+            <ul>
+                <li><strong>Enhanced Applications</strong> - Where we are now</li>
+                <li><strong>Autonomous Agents</strong> - Coming soon</li>
+                <li><strong>Natural Language Operations System</strong> - The future</li>
+            </ul>
+            <div class="quote" style="margin-top: 60px;">
+                "AI forces us to be MORE human, not less. Soft skills are becoming more valuable than ever."
+            </div>
+        </div>
+
+        <!-- Slide 5: 3P Methodology -->
+        <div class="slide">
+            <h2>The 3P Methodology</h2>
+            <p style="font-size: 1.4em; margin-bottom: 40px;">AI has to be <span class="highlight">baked into the business</span></p>
+            <div class="framework">
+                <h4>1. People</h4>
+                <p>Reduce manual, repetitive tasks for improved productivity and engagement</p>
+            </div>
+            <div class="framework">
+                <h4>2. Process</h4>
+                <p>More efficient operations, data insights, and system-to-system communication</p>
+            </div>
+            <div class="framework">
+                <h4>3. Product</h4>
+                <p><strong>The product is YOU!</strong> AI scales your impact across mediums, languages, and channels</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Competitive Edge -->
+        <div class="slide">
+            <h2>The Competitive Edge</h2>
+            <p style="font-size: 1.6em; text-align: center; margin: 60px 0;">Token costs are dropping to <span class="highlight">nearly zero</span></p>
+            <p style="font-size: 1.8em; text-align: center; margin: 60px 0;">Everyone will have access to AI.</p>
+            <div class="quote">
+                "So how do you stand out? By using it BETTER."
+            </div>
+        </div>
+
+        <!-- Slide 7: AI Operations -->
+        <div class="slide">
+            <h2>AI Operations</h2>
+            <h3>The Old Problem</h3>
+            <p>You create systems and processes... then you have to follow them yourself. Challenge of full adaptation.</p>
+            <h3>The New Approach</h3>
+            <p><span class="highlight">Create systems and processes that AI runs for us.</span></p>
+            <ul style="margin-top: 30px;">
+                <li><strong>AI Prompts</strong> → for individual tasks</li>
+                <li><strong>AI Playbooks</strong> → for complete processes</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: AI Playbook Steps -->
+        <div class="slide">
+            <h2>Creating Your AI Playbook</h2>
+            <div class="framework">
+                <h4>Step 1: Get Clarity</h4>
+                <p>Map out your process steps</p>
+            </div>
+            <div class="framework">
+                <h4>Step 2: Write Instructions</h4>
+                <p>• Clear instructions<br>• Provide examples<br>• Specify success criteria</p>
+            </div>
+            <div class="framework">
+                <h4>Step 3: Set It Up</h4>
+                <p>Connect tools using Zapier, Make, n8n, etc.</p>
+            </div>
+            <p style="text-align: center; margin-top: 50px; font-size: 1.5em;">
+                <strong>Your ability to grow = Your ability to simplify</strong>
+            </p>
+        </div>
+
+        <!-- Slide 9: Creator Mindset -->
+        <div class="slide">
+            <h2>The Creator Mindset</h2>
+            <div class="quote">
+                "I am the CREATOR of my life, not the manager."
+            </div>
+            <p style="text-align: center; font-size: 1.4em; margin: 40px 0;">Life is happening <span class="highlight">FOR me</span>, not TO me</p>
+            <p style="text-align: center; font-size: 1.5em;"><strong>To be a creator, ask: "How can I add more value?"</strong></p>
+        </div>
+
+        <!-- Slide 10: 5 Keys -->
+        <div class="slide">
+            <h2>5 Keys to Being a Great Creator</h2>
+            <ul>
+                <li><strong>Energy</strong> - Stay out of your head, stay in action</li>
+                <li><strong>Vision</strong> - Clear goal, tight timeline</li>
+                <li><strong>Decisiveness</strong> - Change what you want changed, don't overthink</li>
+                <li><strong>Massive Action</strong> - Start now, don't wait for perfect knowledge</li>
+                <li><strong>Relentlessness</strong> - Only you can make you fail by quitting</li>
+            </ul>
+            <p style="margin-top: 50px; text-align: center; font-size: 1.4em;">AI has extreme intelligence, but <span class="highlight">the magic ingredient is you</span></p>
+        </div>
+
+        <!-- Slide 11: Goal Setting -->
+        <div class="slide">
+            <h2>Goal Setting That Works</h2>
+            <p style="font-size: 1.5em; margin-bottom: 40px;">Make your goals:</p>
+            <ul>
+                <li><strong>Clear</strong> (not fuzzy)</li>
+                <li><strong>Big and ambitious</strong></li>
+                <li><strong>Tight timeline</strong> (scrunch the time range!)</li>
+                <li><strong>A bit scary and uncomfortable</strong></li>
+            </ul>
+            <div class="quote" style="margin-top: 50px;">
+                "Nothing happens in life if your goal is fuzzy."
+            </div>
+        </div>
+
+        <!-- Slide 12: Decisions -->
+        <div class="slide">
+            <h2>Decisions Drive Everything</h2>
+            <div class="quote">
+                "Don't let your learnings lead to knowledge—you'd become a fool. Let your learnings lead to ACTION—you'd become wealthy and impactful."
+            </div>
+            <p style="text-align: center; font-size: 1.6em; margin: 50px 0;">
+                Knowledge = Potential Power<br>
+                <span class="highlight" style="font-size: 1.3em;">Action > Knowledge</span>
+            </p>
+        </div>
+
+        <!-- Slide 13: Three Parts of Decision -->
+        <div class="slide">
+            <h2>Three Parts to a Decision</h2>
+            <div class="framework">
+                <h4>1. Decide</h4>
+                <p>Happens in the moment</p>
+            </div>
+            <div class="framework">
+                <h4>2. Commitment</h4>
+                <p>Projecting to the future</p>
+            </div>
+            <div class="framework">
+                <h4>3. Resolve</h4>
+                <p><strong>It. Is. Done.</strong></p>
+            </div>
+            <p style="text-align: center; margin-top: 50px; font-size: 1.5em;">
+                The wrong decision is <span class="highlight">NOT DECIDING</span>
+            </p>
+        </div>
+
+        <!-- Slide 14: Complex vs Complicated -->
+        <div class="slide">
+            <h2>What AI Can't Do</h2>
+            <h3>Complex ≠ Complicated</h3>
+            <div class="grid" style="margin-top: 40px;">
+                <div style="background: #f7fafc; padding: 30px; border-radius: 15px;">
+                    <h3 style="color: #667eea;">Complex (Human)</h3>
+                    <p>• Happiness<br>• Religion<br>• Arts<br>• Meaning of life</p>
+                </div>
+                <div style="background: #f7fafc; padding: 30px; border-radius: 15px;">
+                    <h3 style="color: #667eea;">Complicated (AI)</h3>
+                    <p>• Logic<br>• Math<br>• Technology<br>• "How-to" questions</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 50px; font-size: 1.4em;">
+                Use AI for <strong>"what"</strong> and <strong>"how-to"</strong> questions, NOT the <strong>"why"</strong> questions
+            </p>
+        </div>
+
+        <!-- Slide 15: Know Your Heart -->
+        <div class="slide">
+            <h2>Know Your Heart</h2>
+            <p style="font-size: 1.4em; margin-bottom: 40px;">Anything that <span class="highlight">substitutes</span> for real human relationships makes you less happy.</p>
+            <p style="font-size: 1.4em; margin-bottom: 60px;">Anything that <span class="highlight">complements</span> your human relationships makes you happier.</p>
+            <div class="quote">
+                "AI is NOT your friend, romantic partner, or therapist."
+            </div>
+            <p style="text-align: center; margin-top: 50px; font-size: 1.4em;">
+                <strong>Buy time with AI—spend it on real human connection</strong>
+            </p>
+        </div>
+
+        <!-- Slide 16: Atoms vs Bits -->
+        <div class="slide">
+            <h2>Atoms vs. Bits</h2>
+            <p style="font-size: 1.3em; margin-bottom: 40px;">Knowing what to keep human and what to automate</p>
+            <div class="atoms-bits">
+                <div class="atoms">
+                    <h3>ATOMS (Keep Human)</h3>
+                    <p style="margin-top: 20px;">• Making a new hire feel welcomed<br>• Supplier negotiations requiring trust<br>• Relationships & empathy<br>• Judgment calls</p>
+                </div>
+                <div class="bits">
+                    <h3>BITS (Let AI Handle)</h3>
+                    <p style="margin-top: 20px;">• Setting up onboarding activities<br>• Compiling supplier lists<br>• Repetitive tasks<br>• Data processing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Getting Started -->
+        <div class="slide">
+            <h2>Getting Started</h2>
+            <h3>Three Practical Steps</h3>
+            <div class="framework">
+                <h4>1. Find What Interests You</h4>
+                <p>Intellectual curiosity is your fuel</p>
+            </div>
+            <div class="framework">
+                <h4>2. Do a Task Audit</h4>
+                <p>Identify tasks you can delegate or automate</p>
+            </div>
+            <div class="framework">
+                <h4>3. Do a Joy Audit</h4>
+                <p>Find your top 3 tasks that bring joy and purpose—keep doing them even if they're not the most efficient</p>
+            </div>
+        </div>
+
+        <!-- Slide 18: Authenticity -->
+        <div class="slide">
+            <h2>Maintaining Authenticity</h2>
+            <ul>
+                <li>Choose ONE platform that's all YOU</li>
+                <li>Use AI to repurpose that original content to other platforms</li>
+                <li>You need to bring a piece of yourself</li>
+                <li>Find your Minimum Viable Audience</li>
+                <li>Understand your WHY (from the heart, not the brain)</li>
+            </ul>
+            <div class="quote" style="margin-top: 60px;">
+                "AI can't tell our stories as well as we can. Use AI to improve your work, not replace your unique voice."
+            </div>
+        </div>
+
+        <!-- Slide 19: Key Principles -->
+        <div class="slide">
+            <h2>Key Principles to Remember</h2>
+            <ul class="small-text">
+                <li>Use AI to <strong>improve</strong> our work—not do our work for us</li>
+                <li><strong>Context is king</strong> - The better AI knows you, the more valuable it becomes</li>
+                <li><strong>Test small, scale bold</strong> - Start with low-risk experiments</li>
+                <li><strong>Action beats knowledge</strong> - Don't wait for perfect understanding</li>
+                <li><strong>You can't scale complexity</strong> - Simplify to grow</li>
+                <li><strong>AI amplifies humanity</strong> - It makes soft skills MORE valuable</li>
+                <li><strong>The product is YOU</strong> - Use AI to scale your unique strengths</li>
+            </ul>
+        </div>
+
+        <!-- Slide 20: Closing -->
+        <div class="slide title-slide">
+            <div class="quote" style="border: none; background: transparent; font-size: 2.5em; color: white;">
+                "Hesitation is the fastest path to being behind."
+            </div>
+            <h1 style="margin-top: 80px; font-size: 5em;">Let's Build.</h1>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current">1</span> / <span id="total">20</span>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current').textContent = currentSlide + 1;
+            
+            // Update button states
+            document.getElementById('prevBtn').style.opacity = currentSlide === 0 ? '0.5' : '1';
+            document.getElementById('nextBtn').style.opacity = currentSlide === totalSlides - 1 ? '0.5' : '1';
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                if (currentSlide < totalSlides - 1) changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (currentSlide > 0) changeSlide(-1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
